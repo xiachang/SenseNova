@@ -82,6 +82,7 @@ export async function SenseNovaTokenPlanPlusPlugin({ client, magpie } = {}, opti
       : DEFAULT_LOGIN_TIMEOUT_MS;
   const protocol = Object.hasOwn(PROTOCOLS, options.protocol) ? options.protocol : "chat";
   const wire = { ...PROTOCOLS[protocol], protocol };
+  const hostIsMagpie = Boolean(magpie);
 
   const catalog = createCatalog({ baseURL });
   const quotaCache = new Map();
@@ -120,7 +121,9 @@ export async function SenseNovaTokenPlanPlusPlugin({ client, magpie } = {}, opti
   const bootModels = () => Object.fromEntries(CHAT_MODELS.map((m) => [m.id, toConfigModel(m, wire)]));
 
   const modelsFrom = (live) =>
-    Object.fromEntries(mergeCatalog({ live, images: true }).map((m) => [m.id, toConfigModel(m, wire)]));
+    Object.fromEntries(
+      mergeCatalog({ live, images: hostIsMagpie }).map((m) => [m.id, toConfigModel(m, wire)]),
+    );
 
   const declareModels = () => modelsFrom(catalog.peek() ?? []);
 
@@ -242,7 +245,7 @@ export async function SenseNovaTokenPlanPlusPlugin({ client, magpie } = {}, opti
 
         try {
           const live = (await catalog.raw(apiKey)).map((row) => normalizeModel(row)).filter(Boolean);
-          const merged = mergeCatalog({ live, planIds: covered, images: true });
+          const merged = mergeCatalog({ live, planIds: covered, images: hostIsMagpie });
           if (!merged.length) return fallback();
           const visible = covered ? filterByPlan(merged, covered) : merged;
           log("info", `sensenova: ${live.length} live, ${covered?.size ?? "?"} plan, ${visible.length} listed`);

@@ -4,6 +4,15 @@ Magpie 的商汤日日新 Token Plan 供应商插件：登录、积分池额度�
 
 与社区版 `@magpie-community/opencode-sensenova-auth` 使用不同的 provider id，可以同时安装。
 
+## Magpie 与 OpenCode
+
+| 宿主 | 支持 |
+|---|---|
+| Magpie | 聊天、图片模型、积分池额度、Key 管理 |
+| OpenCode 1.x / 2.x | 聊天与三种登录方式；额度卡片和图片模型是 Magpie 专属，不会出现 |
+
+入口分开：Magpie 走 `exports["./server"]`，OpenCode 1.x 走 `main`，OpenCode 2.x 走 `exports["."]`。
+
 ## 安装
 
 ```bash

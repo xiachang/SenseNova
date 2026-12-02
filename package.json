@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "description": "SenseNova Token Plan for Magpie: sign-in, credit pools, live model discovery, latest chat and image models",
   "type": "module",
-  "main": "./index.mjs",
+  "main": "./opencode.mjs",
   "exports": {
-    ".": "./index.mjs",
+    ".": "./opencode2.mjs",
     "./server": "./index.mjs"
   },
   "files": [
     "index.mjs",
+    "opencode.mjs",
+    "opencode2.mjs",
     "lib/",
     "README.md",
     "NOTICE.md",
