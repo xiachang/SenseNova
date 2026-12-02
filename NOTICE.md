@@ -1,10 +1,9 @@
 # Notice
 
-This package is derived from `@magpie-community/opencode-sensenova-auth`
-(MIT), part of https://github.com/magpie-community/plugins.
+Portions of the sign-in, credit-pool and API-key code are based on
+MIT-licensed open-source implementations.
 
-The sign-in, credit-pool and API-key code is reused; the model catalog,
-model merging and image-model capability handling are rewritten.
-`opencode2.mjs` is the OpenCode 2.x adapter from the same package.
+The model catalog, model merging and image-model capability handling are
+original. The OpenCode 2.x adapter is based on an MIT-licensed implementation.
 
-Upstream license: MIT.
+License: MIT.

@@ -2,7 +2,7 @@
 
 Magpie 的商汤日日新 Token Plan 供应商插件：登录、积分池额度、API Key 管理，以及实时模型发现。
 
-与社区版 `@magpie-community/opencode-sensenova-auth` 使用不同的 provider id，可以同时安装。
+provider id 为 `sensenova-token-plan-plus`，可与其它 SenseNova 插件共存。
 
 ## Magpie 与 OpenCode
 
@@ -14,6 +14,12 @@ Magpie 的商汤日日新 Token Plan 供应商插件：登录、积分池额度�
 入口分开：Magpie 走 `exports["./server"]`，OpenCode 1.x 走 `main`，OpenCode 2.x 走 `exports["."]`。
 
 ## 安装
+
+```bash
+magpie plugin add github:xiashaokun/SenseNova
+```
+
+本地开发也可以直接指向目录：
 
 ```bash
 magpie plugin add "E:\aiwork\插件\github\SenseNova"
@@ -38,7 +44,7 @@ magpie plugin add "E:\aiwork\插件\github\SenseNova"
 
 `/v1/models` 当前不返回 `sensenova-u1.6-lite` 和 `sensenova-u1.5-fast`，插件会从控制台计划覆盖清单补上；接口以后返回时会以接口为准。
 
-登录后应看到 9 个模型：6 个聊天 + 3 个图片。单测覆盖图片分类、计划过滤与额度映射：
+当前计划下登录后应看到 9 个模型：6 个聊天 + 3 个图片。单测覆盖图片分类、计划过滤与额度映射：
 
 ```bash
 node --test test/*.test.mjs
@@ -59,4 +65,4 @@ node --test test/*.test.mjs
 - 非官方插件，与商汤无隶属关系；控制台接口未公开，可能变化。
 - 浏览器登录会在本机启动一次性 Chromium，关闭后删除临时 profile。
 - Windows 上凭据用 DPAPI 密封；其他平台按明文保存。
-- 旧插件的 `magpie-*` Key 不会被本插件清理，反之亦然。
+- Key 前缀为 `magpie-plus-*`，不会与其它插件的 `magpie-*` Key 冲突。
