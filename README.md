@@ -56,6 +56,7 @@ node --test test/*.test.mjs
 |---|---|---|
 | `create_key` | `true` | 浏览器登录后自动创建 API Key |
 | `prune_old_keys` | `false` | 只保留本账号最新的两个 `magpie-plus-*` Key |
+| `watermark` | `false` | 生成图片时加水印。默认关闭：生图请求会带 `watermark:false` 去水印；调用方自己指定 `watermark` 时以它为准 |
 | `baseURL` | `https://token.sensenova.cn/v1` | 模型 API 根地址 |
 | `quotaTtlMs` | `60000` | 额度缓存时间 |
 | `protocol` | `chat` | `chat` / `anthropic` / `responses` |

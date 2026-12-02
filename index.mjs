@@ -2,6 +2,7 @@ import { browserCandidates, startLoginCapture } from "./lib/browser.mjs";
 import { seal, unseal } from "./lib/dpapi.mjs";
 import { ensureKey } from "./lib/keys.mjs";
 import { passwordLogin } from "./lib/password.mjs";
+import { imageFetch } from "./lib/watermark.mjs";
 import {
   ENDPOINTS,
   buildAuthorizeUrl,
@@ -96,6 +97,7 @@ export async function SenseNovaTokenPlanPlusPlugin({ client, magpie } = {}, opti
 
   const pruneOn = () => optionEnabled(magpie, options, "prune_old_keys", false);
   const createKeyOn = () => optionEnabled(magpie, options, "create_key", true);
+  const watermarkOn = () => optionEnabled(magpie, options, "watermark", false);
 
   const apiKeyOf = async (auth) => {
     if (!auth) return "";
@@ -310,6 +312,25 @@ export async function SenseNovaTokenPlanPlusPlugin({ client, magpie } = {}, opti
             de: "Ältere magpie-plus-* Keys dieses Kontos werden gelöscht; manuell erstellte Keys anderer Konten bleiben erhalten.",
           },
         },
+        {
+          key: "watermark",
+          label: "Watermark generated images",
+          labels: {
+            zh: "生成图片时加水印",
+            "zh-TW": "產生圖片時加浮水印",
+            ja: "生成画像にウォーターマークを入れる",
+            de: "Watermark auf erzeugten Bildern",
+          },
+          description:
+            "SenseNova's image API adds a watermark by default. Leave this off to send watermark:false and draw without one; a request that sets watermark itself keeps its own value.",
+          descriptions: {
+            zh: "SenseNova 的图片接口默认会打水印。保持关闭时，插件在生图请求里传 watermark:false 去水印；调用方自己指定 watermark 时以它为准。",
+            "zh-TW": "SenseNova 的圖片介面預設會加浮水印。保持關閉時，外掛在生圖請求裡傳 watermark:false 去浮水印；呼叫方自己指定 watermark 時以它為準。",
+            ja: "SenseNova の画像 API は既定でウォーターマークを付けます。オフのままなら watermark:false を送って付けません。呼び出し側が watermark を指定した場合はそれに従います。",
+            de: "SenseNovas Bild-API setzt standardmäßig ein Wasserzeichen. Ausgeschaltet sendet das Plugin watermark:false; ein Aufruf, der watermark selbst setzt, behält seinen Wert.",
+          },
+          default: false,
+        },
       ],
 
       methods: [
@@ -475,7 +496,7 @@ export async function SenseNovaTokenPlanPlusPlugin({ client, magpie } = {}, opti
         const auth = await getAuth();
         const apiKey = await apiKeyOf(auth);
         if (!apiKey) return {};
-        return { baseURL, apiKey };
+        return { baseURL, apiKey, fetch: imageFetch(fetch, () => !watermarkOn()) };
       },
 
       async usage(getAuth) {
