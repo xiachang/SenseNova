@@ -1,0 +1,43 @@
+{
+  "name": "magpie-sensenova-token-plan-plus",
+  "version": "0.1.0",
+  "description": "SenseNova Token Plan for Magpie: sign-in, credit pools, live model discovery, latest chat and image models",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./server": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "lib/",
+    "README.md",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "sensenova",
+    "sensetime",
+    "token-plan",
+    "image"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "magpie": {
+    "name": "SenseNova Token Plan+",
+    "icon": "https://platform.sensenova.cn/favicon.ico",
+    "maxConcurrency": 1,
+    "summary": {
+      "en": "SenseNova Token Plan with live model discovery, latest chat and image models, and credit pools.",
+      "zh": "商汤日日新 Token Plan：实时模型发现、最新聊天/图片模型与积分池额度。"
+    }
+  }
+}
