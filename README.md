@@ -1,6 +1,6 @@
-# SenseNova Token Plan+
+# 商汤SenseNova
 
-Magpie 的商汤日日新 Token Plan 供应商插件：登录、积分池额度、API Key 管理，以及实时模型发现。
+Magpie 的商汤SenseNova 供应商插件：登录、积分池额度、API Key 管理，以及实时模型发现。
 
 provider id 为 `sensenova-token-plan-plus`，可与其它 SenseNova 插件共存。
 
@@ -25,7 +25,7 @@ magpie plugin add github:xiashaokun/SenseNova
 magpie plugin add "E:\aiwork\插件\github\SenseNova"
 ```
 
-重启 Magpie 后，在 Providers 里选择 **SenseNova Token Plan+** 登录。三种方式：
+重启 Magpie 后，在 Providers 里选择 **商汤SenseNova** 登录。三种方式：
 
 - 浏览器登录（自动创建 `magpie-plus-*` API Key）
 - 控制台账号密码（无头回退）

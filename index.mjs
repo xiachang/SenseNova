@@ -32,7 +32,7 @@ import {
 } from "./lib/models.mjs";
 
 const PROVIDER_ID = "sensenova-token-plan-plus";
-const PROVIDER_NAME = "SenseNova Token Plan+";
+const PROVIDER_NAME = "商汤SenseNova";
 const EARLY_MS = 10 * 60 * 1000;
 const DEFAULT_QUOTA_TTL_MS = 60_000;
 const DEFAULT_LOGIN_TIMEOUT_MS = 8 * 60 * 1000;
